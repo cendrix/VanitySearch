@@ -1,0 +1,29 @@
+name: Build VanitySearch Windows
+
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup CUDA
+        uses: Jimver/cuda-toolkit@v0.2.15
+        with:
+          cuda: '12.4.1'
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Release x64
+        run: msbuild VanitySearch.sln /p:Configuration=Release /p:Platform=x64 /p:CudaToolkitCustomDir="$env:CUDA_PATH"
+        env:
+          CUDA_PATH: ${{ env.CUDA_PATH }}
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: VanitySearch-Windows
+          path: x64/Release/VanitySearch.exe
