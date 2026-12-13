@@ -19,8 +19,9 @@ jobs:
         run: |
           (Get-Content VanitySearch.vcxproj) -replace 'CUDA 12.8', 'CUDA 12.4' | Set-Content VanitySearch.vcxproj
           $cudaExtras = "$env:CUDA_PATH\extras\visual_studio_integration\MSBuildExtensions\*"
-          $vsBuildCust = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\BuildCustomizations\"
-          Copy-Item -Path $cudaExtras -Destination $vsBuildCust -Force
+          Get-ChildItem "C:\Program Files\Microsoft Visual Studio" -Recurse -Directory -Filter "BuildCustomizations" | ForEach-Object {
+            Copy-Item -Path $cudaExtras -Destination $_.FullName -Force
+          }
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
