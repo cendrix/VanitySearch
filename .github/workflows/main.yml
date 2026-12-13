@@ -17,7 +17,7 @@ jobs:
       - name: Fix CUDA Version and VS Integration
         shell: pwsh
         run: |
-          (Get-Content VanitySearch\VanitySearch.vcxproj) -replace 'CUDA 12.8', 'CUDA 12.4' | Set-Content VanitySearch\VanitySearch.vcxproj
+          (Get-Content VanitySearch.vcxproj) -replace 'CUDA 12.8', 'CUDA 12.4' | Set-Content VanitySearch.vcxproj
           $cudaExtras = "$env:CUDA_PATH\extras\visual_studio_integration\MSBuildExtensions\*"
           $vsBuildCust = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\BuildCustomizations\"
           Copy-Item -Path $cudaExtras -Destination $vsBuildCust -Force
